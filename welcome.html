@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css" />
+  </head> 
+  <body>
+    <script>
+      let users = []
+      if(localStorage.getItem("users")){
+        users = JSON.parse(localStorage.getItem("users"))
+      }
+      let userConnected = users.filter((usr) => usr.connected == "true")[0];
+      if(!userConnected){
+       window.location.href = "http://127.0.0.1:5500/index.html"
+      }
+    </script>
+    <header class="header">
+      <div class="container">
+        <div class="welcome_header_content">
+          <div class="welcome_header_content_left"></div>
+          <div class="header_logo">
+            <a href="welcome.html">FestiBénin</a>
+          </div>
+          <nav class="header_menu">
+            <ul>
+              <li><a href="index.html" class="log_out_link">Log out</a></li>
+            </ul>
+          </nav>
+      </div>
+    </header>
+    <main class="welcome_main">
+        <section class="admin_menu">
+            <h2> Admin menu</h2>
+            <div class="menu_list">
+              <ul>
+                <li><a href="" class="menu">Menu</a></li>
+                <li><a href="" class="produits">Produits</a></li>
+              </ul>
+            </div>
+        </section>
+        <section class="admin_content">
+          
+        </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer_content">
+          <div class="contacts">
+            <h2>Pour nous contacter:</h2>
+            <a href="tel:+2290166286040">
+              <img
+                src="img/tel_logo.PNG"
+                alt="logo tel"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="https://wa.me/0166286040">
+              <img
+                src="img/whatsapp_logo.png"
+                alt="logo whatsapp"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="mailto:azigsoton@gmail.com">
+              <img
+                src="img/gmail_logo.PNG"
+                alt="logo gmail"
+                class="logo_contacts"
+              />
+            </a>
+          </div>
+          <p>Réalisé par: <strong>SOTON AZIG</strong></p>
+        </div>
+      </div>
+    </footer>
+    <script src="JS/festi.js"></script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+     <script>
+      let users = []
+      if(localStorage.getItem("users")){
+        users = JSON.parse(localStorage.getItem("users"))
+      }
+      let userConnected = users.filter((usr) => usr.connected == "true")[0];
+      if(userConnected){
+       window.location.href = "http://127.0.0.1:5500/welcome.html"
+      }
+    </script>
+    <header class="header">
+      <div class="container">
+        <div class="header_content">
+          <div class="header_logo">
+            <a href="index.html">FestiBénin</a>
+          </div>
+          <nav class="header_menu">
+            <ul>
+              <li><a href="sign_up.html" class="sign_up_link">Sign up</a></li>
+              <li><a href="sign_in.html" class="sign_in_link">Sign in</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <section class="sign_in">
+        <div class="container">
+          <div class="sign_in_content">
+            <form class="sign_in_form">
+              <h1 id="sign_in_title">Connexion</h1>
+              <div class="form_item">
+                <label for="sign_in_email">E-mail<span class="required">*</span></label>
+                <div class="input_card">
+                  <input
+                    type="text"
+                    name="email"
+                    class="form_input"
+                    id="sign_in_email"
+                    placeholder="E-mail"
+                  />
+                </div>
+                <span class="sign_in_error_message"></span>
+              </div>
+              <div class="form_item">
+                <label for="sign_in_password">Password<span class="required">*</span></label>
+                <div class="input_card">
+                  <input
+                    type="password"
+                    name="password"
+                    class="form_input"
+                    id="sign_in_password"
+                    placeholder="password"
+                  />
+                  <div class="click_sign_in_password">
+                    <img
+                      src="img/eye-closed.svg"
+                      alt="hide_password"
+                      id="click_sign_in_password_hide"
+                    />
+                    <img
+                      src="img/eye-open.svg"
+                      alt="hide_password"
+                      id="click_sign_in_password_open"
+                    />
+                  </div>
+                </div>
+                <span class="sign_in_error_message"></span>
+              </div>
+              <div class="authentification">
+                <button type="submit" class="sign_in_button">
+                  Connexion
+                </button>
+            </div>
+        </form>
+        <ul class="sign_in_bottom">
+          <li>
+            <a href="" class="password_forget">Forgot your password?</a>
+          </li>
+          <li>
+            <a href="sign_up.html" class="no_account"
+              >I don't have an account</a
+            >
+          </li>
+        </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer_content">
+          <div class="contacts">
+            <h2>Pour nous contacter:</h2>
+            <a href="tel:+2290166286040">
+              <img
+                src="img/tel_logo.PNG"
+                alt="logo tel"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="https://wa.me/0166286040">
+              <img
+                src="img/whatsapp_logo.png"
+                alt="logo whatsapp"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="mailto:azigsoton@gmail.com">
+              <img
+                src="img/gmail_logo.PNG"
+                alt="logo gmail"
+                class="logo_contacts"
+              />
+            </a>
+          </div>
+          <p>Réalisé par: <strong>SOTON AZIG</strong></p>
+        </div>
+      </div>
+    </footer>
+    <script src="JS/festi.js"></script>
+  </body>
+</html>

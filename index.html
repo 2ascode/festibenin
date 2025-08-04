@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FestiBénin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <script>
+      let users = []
+      if(localStorage.getItem("users")){
+        users = JSON.parse(localStorage.getItem("users"))
+      }
+      let userConnected = users.filter((usr) => usr.connected == "true")[0];
+      if(userConnected){
+       window.location.href = "http://127.0.0.1:5500/welcome.html"
+      }
+    </script>
+    <header class="header">
+      <div class="container">
+        <div class="header_content">
+          <div class="header_logo">
+            <a href="#">FestiBénin</a>
+          </div>
+          <nav class="header_menu">
+            <ul>
+              <li><a href="sign_up.html" class="sign_up_link">Sign up</a></li>
+              <li><a href="sign_in.html" class="sign_in_link">Sign in</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+        <section class="description">
+            <div class="container">
+                <div class="description_content">
+                    <h1>FestiBénin</h1>
+                    <h2>L’Agenda Numérique des Événements et Festivités au Bénin</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis repellat odit nulla harum fuga, rerum voluptates voluptate! Dolor non, nihil omnis quae placeat, harum illum sint, aperiam cumque a incidunt! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore nihil eum inventore omnis exercitationem recusandae molestias fugiat officia, suscipit id maiores aspernatur amet repellendus officiis error perferendis odio. Perspiciatis, repellendus?</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer_content">
+          <div class="contacts">
+            <h2>Pour nous contacter:</h2>
+            <a href="tel:+2290166286040">
+              <img
+                src="img/tel_logo.PNG"
+                alt="logo tel"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="https://wa.me/0166286040">
+              <img
+                src="img/whatsapp_logo.png"
+                alt="logo whatsapp"
+                class="logo_contacts"
+              />
+            </a>
+            <a href="mailto:azigsoton@gmail.com">
+              <img
+                src="img/gmail_logo.PNG"
+                alt="logo gmail"
+                class="logo_contacts"
+              />
+            </a>
+          </div>
+          <p>Réalisé par: <strong>SOTON AZIG</strong></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
